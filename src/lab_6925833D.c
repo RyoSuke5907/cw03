@@ -3,11 +3,43 @@
 #include <string.h>
 
 #define MAX_LINE_LEN 1000
+#define FILE_1_PATH "/home/kali/cw03/src/file_1.txt"
+#define FILE_2_PATH "/home/kali/cw03/src/file_2.txt"
 
 int compare_files(  FILE *file_1, FILE *file_2, 
                     char *line_1, char *line_2, int *line_number )
 {
-    // TODO: write your code here
+    if (file_1 == NULL || file_2 == NULL)
+    {
+        return -1;
+    }
+
+    *line_number = 1;
+
+    while (1)
+    {
+        char *r1 = fgets(line_1, MAX_LINE_LEN, file_1);
+        char *r2 = fgets(line_2, MAX_LINE_LEN, file_2);
+
+        if (r1 == NULL && r2 == NULL)
+        {
+            return 0;
+        }
+
+        if (r1 == NULL || r2 == NULL)
+        {
+            if (r1 == NULL) line_1[0] = '\0';
+            if (r2 == NULL) line_2[0] = '\0';
+            return 1;
+        }
+
+        if (strcmp(line_1, line_2) != 0)
+        {
+            return 1;
+        }
+
+        (*line_number)++;
+    }
 }
 
 // DO NOT change the code below
